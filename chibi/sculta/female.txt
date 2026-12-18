@@ -91,7 +91,6 @@ girlBadge76 = box(5,1.09,7) | bevel(all,0.26,segs=2) | rot(0,0,18) | move(13.3,-
 girlSeal77 = box(2.8,0.72,4.9) | bevel(all,0.21,segs=2) | rot(0,0,18) | move(13.26,-25.75,95) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
 girlStar78 = box(1.47,0.68,1.47) | bevel(all,0.14,segs=2) | rot(0,45,0) | move(13.17,-26.23,95) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
 girlYear79 = box(6.2,1.77,1.71) | bevel(all,0.33,segs=2) | rot(0,0,18) | move(13.25,-24.36,88.7) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
-girlLetters80 = text3d("HUST",height=7,depth=3.7) | rot(90,0,180) | move(0,25.6,90) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
 
 # girl / hips
 girlWaist81 = loft([oval16(39,0,0,21,13), oval16(42,0,0,27,17), oval16(47,0,0,29,21), oval16(56,0,0,30,23), oval16(61,0,0,28,22)],segs=16) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
