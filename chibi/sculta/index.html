@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1,viewport-fit=cover"
+    />
+    <title>HUST • Sculta 3D</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../studio.css" />
+    <style>
+      #actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      #actions a {
+        padding: 0 14px;
+        font-size: 13px;
+        border-radius: 26px;
+        background: var(--paper);
+        color: var(--red);
+      }
+      #stage {
+        position: relative;
+      }
+      #loading {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      #hint {
+        margin: 10px auto 14px;
+        font-size: 12px;
+      }
+      @media (max-width: 370px) {
+        #actions a {
+          padding: 0 8px;
+          font-size: 12px;
+        }
+        strong {
+          font-size: 15px;
+        }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        #actions {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+    <script type="module" src="../../vendor/viewer.js"></script>
+    <script type="module" src="hust.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="back" href="../">← Chibi</a><strong>HUST <span>3D</span></strong
+      ><a id="download" href="pair.glb" download>Tải GLB ↓</a>
+    </header>
+    <main>
+      <nav aria-label="Chọn nhân vật">
+        <a href="#pair">Cặp HUST</a><a href="#female">Nữ sinh</a
+        ><a href="#male">Nam sinh</a>
+      </nav>
+      <div id="stage">
+        <model-viewer
+          id="toy"
+          alt="Cặp sinh viên Bách khoa Hà Nội"
+          camera-controls
+          interaction-prompt="none"
+          camera-orbit="0deg 87deg 104%"
+          field-of-view="19deg"
+          touch-action="none"
+          shadow-intensity=".62"
+          exposure=".96"
+          rotation-per-second="22deg"
+          auto-rotate-delay="400"
+          min-field-of-view="6deg"
+        ></model-viewer>
+        <div id="loading" role="status">Đang tải mô hình…</div>
+      </div>
+      <div class="tools">
+        <button id="pose" aria-pressed="false">T-pose</button>
+        <button id="turn" aria-pressed="false">Tự xoay</button>
+        <button id="reset">Đặt lại</button>
+      </div>
+      <div id="hint">
+        Kéo để xoay · Chụm để thu phóng · FBX có 23 xương/nhân vật
+      </div>
+      <div id="actions">
+        <a id="code" href="pair.txt">Mã Sculta</a
+        ><a href="female.fbx" download>FBX nữ ↓</a
+        ><a href="male.fbx" download>FBX nam ↓</a>
+      </div>
+    </main>
+  </body>
+</html>

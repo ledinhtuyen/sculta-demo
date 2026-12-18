@@ -1,0 +1,327 @@
+# Sculta-Pipe | HUST | pair | rest
+units("mm")
+angle = 0
+def oval8(z,x,y,a,d) = (z,[(x+a*cos(i*2*pi/8),y+d*sin(i*2*pi/8)) for i in range(8)])
+def oval12(z,x,y,a,d) = (z,[(x+a*cos(i*2*pi/12),y+d*sin(i*2*pi/12)) for i in range(12)])
+def oval16(z,x,y,a,d) = (z,[(x+a*cos(i*2*pi/16),y+d*sin(i*2*pi/16)) for i in range(16)])
+def oval20(z,x,y,a,d) = (z,[(x+a*cos(i*2*pi/20),y+d*sin(i*2*pi/20)) for i in range(20)])
+def oval24(z,x,y,a,d) = (z,[(x+a*cos(i*2*pi/24),y+d*sin(i*2*pi/24)) for i in range(24)])
+
+# girl / head
+girlFace1 = loft([oval24(124,0,-1,15,14), oval24(126,0,-1,26,23), oval24(131,0,-1,36,30), oval24(138,0,-1,43,35), oval24(147,0,-1,47,39), oval24(159,0,-1,48,40), oval24(173,0,-1,48,40), oval24(187,0,0,45,38), oval24(201,0,0,35,31), oval24(209,0,1,16,14)],segs=24) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlHairBack2 = sphere(1,segs=24,rings=12) | scale(52,41,47) | move(0,10,171) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlCrown3 = sphere(1,segs=24,rings=12) | scale(51,43,34) | move(0,2,186) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlEar4 = sphere(1,segs=16,rings=8) | scale(7.1,6.7,9) | move(-47,-1,147) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlEarTint5 = sphere(1,segs=16,rings=8) | scale(3.7,2,5) | move(-48,-6,147) | move(-104,0,0) | mat("me78b74", color=(0.9059,0.5451,0.4549), roughness=0.69)
+girlStud6 = sphere(1,segs=16,rings=8) | scale(1.9,1.6,1.9) | move(-48,-6.1,141) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+girlEyeWhite7 = sphere(1,segs=20,rings=10) | scale(10,2.3,8.3) | rot(0,0,-21) | move(-18.6,-36.42,153.6) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlIris8 = sphere(1,segs=20,rings=10) | scale(7,1.56,8.3) | rot(0,0,-21) | move(-18.3,-38.12,153.6) | move(-104,0,0) | mat("m532427", color=(0.3255,0.1412,0.1529), roughness=0.69)
+girlAmber9 = sphere(1,segs=16,rings=8) | scale(5.37,0.93,4.4) | rot(0,0,-21) | move(-18.2,-39.13,150.7) | move(-104,0,0) | mat("maf5130", color=(0.6863,0.3176,0.1882), roughness=0.69)
+girlPupil10 = sphere(1,segs=16,rings=8) | scale(4.65,1.09,6) | rot(0,0,-21) | move(-18.2,-39.29,155) | move(-104,0,0) | mat("m28151f", color=(0.1569,0.0824,0.1216), roughness=0.69)
+girlGlint11 = sphere(1,segs=12,rings=8) | scale(1.93,0.74,1.97) | rot(0,0,-21) | move(-20.75,-39.45,157.75) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlGlint12 = sphere(1,segs=12,rings=8) | scale(0.86,0.46,0.86) | move(-16.05,-40.79,149.45) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlEyeLine13 = sphere(1,segs=16,rings=8) | scale(10.1,1.58,1.85) | rot(0,3,-21) | move(-18.6,-37.24,161.2) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlLash14 = sphere(1,segs=12,rings=8) | scale(4,0.9,1.15) | rot(0,21,-24) | move(-27,-33.62,161.4) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlBrow15 = sphere(1,segs=16,rings=8) | scale(8.6,1.66,1.2) | rot(0,4,-21) | move(-18.7,-37.12,168) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlCheek16 = sphere(1,segs=16,rings=8) | scale(5.7,1.32,1.82) | rot(0,0,-35) | move(-30,-30.06,145) | move(-104,0,0) | mat("mfc947d", color=(0.9882,0.5804,0.4902), roughness=0.69)
+girlTuft17 = loft([oval12(146,-44,-13,1,1), oval12(162,-45,-12,5.2,9), oval12(182,-41,-11,10.6,16), oval12(193,-37,-9,8,13), oval12(202,-31,-8,5,9)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlTuft18 = loft([oval12(160,-35,-27,0.35,0.44), oval12(172,-26,-35,7.5,5.9), oval12(187,-16,-39,12.5,7.7), oval12(200,-8,-34,10.5,7.4), oval12(207,-2,-26,3,3)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlTuft19 = loft([oval12(153,-49,-16,0.3,0.55), oval12(171,-43,-22,6,7), oval12(187,-35,-29,10.7,9.3), oval12(201,-24,-26,13.9,8.8), oval12(211,-9,-13,7,5)],segs=12) | move(-104,0,0) | mat("m593538", color=(0.349,0.2078,0.2196), roughness=0.69)
+girlTuft20 = loft([oval12(125,-47,-15,0.42,0.56), oval12(132,-42,-20,2.7,3.2), oval12(147,-41,-22,4.5,6.1), oval12(164,-44,-19,5.2,8.1), oval12(183,-39,-17,4,5)],segs=12) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlTuft21 = loft([oval12(138,-53,-6,0.32,0.45), oval12(149,-50,-8,1.7,2.5), oval12(162,-47,-10,2.9,3.7), oval12(170,-47,-9,1.3,2.1)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlEar22 = sphere(1,segs=16,rings=8) | scale(7.1,6.7,9) | move(47,-1,147) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlEarTint23 = sphere(1,segs=16,rings=8) | scale(3.7,2,5) | move(48,-6,147) | move(-104,0,0) | mat("me78b74", color=(0.9059,0.5451,0.4549), roughness=0.69)
+girlStud24 = sphere(1,segs=16,rings=8) | scale(1.9,1.6,1.9) | move(48,-6.1,141) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+girlEyeWhite25 = sphere(1,segs=20,rings=10) | scale(10,2.3,8.3) | rot(0,0,21) | move(18.6,-36.42,153.6) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlIris26 = sphere(1,segs=20,rings=10) | scale(7,1.56,8.3) | rot(0,0,21) | move(18.3,-38.12,153.6) | move(-104,0,0) | mat("m532427", color=(0.3255,0.1412,0.1529), roughness=0.69)
+girlAmber27 = sphere(1,segs=16,rings=8) | scale(5.37,0.93,4.4) | rot(0,0,21) | move(18.2,-39.13,150.7) | move(-104,0,0) | mat("maf5130", color=(0.6863,0.3176,0.1882), roughness=0.69)
+girlPupil28 = sphere(1,segs=16,rings=8) | scale(4.65,1.09,6) | rot(0,0,21) | move(18.2,-39.29,155) | move(-104,0,0) | mat("m28151f", color=(0.1569,0.0824,0.1216), roughness=0.69)
+girlGlint29 = sphere(1,segs=12,rings=8) | scale(1.93,0.74,1.97) | rot(0,0,21) | move(16.05,-41.09,157.75) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlGlint30 = sphere(1,segs=12,rings=8) | scale(0.86,0.46,0.86) | move(20.75,-39.17,149.45) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlEyeLine31 = sphere(1,segs=16,rings=8) | scale(10.1,1.58,1.85) | rot(0,-3,21) | move(18.6,-37.24,161.2) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlLash32 = sphere(1,segs=12,rings=8) | scale(4,0.9,1.15) | rot(0,-21,24) | move(27,-33.62,161.4) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlBrow33 = sphere(1,segs=16,rings=8) | scale(8.6,1.66,1.2) | rot(0,-4,21) | move(18.7,-37.12,168) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlCheek34 = sphere(1,segs=16,rings=8) | scale(5.7,1.32,1.82) | rot(0,0,35) | move(30,-30.06,145) | move(-104,0,0) | mat("mfc947d", color=(0.9882,0.5804,0.4902), roughness=0.69)
+girlTuft35 = loft([oval12(146,44,-13,1,1), oval12(162,45,-12,5.2,9), oval12(182,41,-11,10.6,16), oval12(193,37,-9,8,13), oval12(202,31,-8,5,9)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlTuft36 = loft([oval12(160,35,-27,0.35,0.44), oval12(172,26,-35,7.5,5.9), oval12(187,16,-39,12.5,7.7), oval12(200,8,-34,10.5,7.4), oval12(207,2,-26,3,3)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlTuft37 = loft([oval12(153,49,-16,0.3,0.55), oval12(171,43,-22,6,7), oval12(187,35,-29,10.7,9.3), oval12(201,24,-26,13.9,8.8), oval12(211,9,-13,7,5)],segs=12) | move(-104,0,0) | mat("m593538", color=(0.349,0.2078,0.2196), roughness=0.69)
+girlTuft38 = loft([oval12(125,47,-15,0.42,0.56), oval12(132,42,-20,2.7,3.2), oval12(147,41,-22,4.5,6.1), oval12(164,44,-19,5.2,8.1), oval12(183,39,-17,4,5)],segs=12) | move(-104,0,0) | mat("m301f24", color=(0.1882,0.1216,0.1412), roughness=0.69)
+girlTuft39 = loft([oval12(138,53,-6,0.32,0.45), oval12(149,50,-8,1.7,2.5), oval12(162,47,-10,2.9,3.7), oval12(170,47,-9,1.3,2.1)],segs=12) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlWisp40 = loft([oval16(162,4,-41,0.25,0.41), oval16(172,-1,-42,2.9,3.3), oval16(189,-4,-44,4.7,4), oval16(203,0,-32,3.1,4)],segs=16) | move(-104,0,0) | mat("m593538", color=(0.349,0.2078,0.2196), roughness=0.69)
+girlKnot41 = sphere(1,segs=16,rings=8) | scale(24,24,20) | move(5,21,211) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlTie42 = sphere(1,segs=16,rings=8) | scale(19,11,17) | move(15,39,204) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlPonytail43 = loft([oval16(110,48,31,1,1), oval16(118,35,37,8,7), oval16(135,29,44,16,15), oval16(155,28,52,20,19), oval16(184,24,56,22,20), oval16(205,15,48,16,12), oval16(212,9,39,7,8)],segs=16) | move(-104,0,0) | mat("m44292c", color=(0.2667,0.1608,0.1725), roughness=0.69)
+girlPonytail44 = loft([oval16(123,51,28,0.5,0.7), oval16(137,43,38,6,9), oval16(163,39,48,10,13), oval16(189,32,51,9,13), oval16(208,20,43,4,4)],segs=16) | move(-104,0,0) | mat("m593538", color=(0.349,0.2078,0.2196), roughness=0.69)
+girlSmile45 = loft([oval16(135,0,-33.91,2,1), oval16(136.4,0,-34.93,4.9,1.2), oval16(139.4,0,-36.38,7.1,1.36), oval16(142,0,-37.57,7.9,1.41)],segs=16) | move(-104,0,0) | mat("m762635", color=(0.4627,0.149,0.2078), roughness=0.69)
+girlTongue46 = sphere(1,segs=16,rings=8) | scale(4.48,0.86,1.78) | rot(26,0,0) | move(0,-36.76,137.71) | move(-104,0,0) | mat("mff8983", color=(1.0,0.5373,0.5137), roughness=0.69)
+
+# girl / spine
+girlPolo47 = loft([oval20(54,0,0,31,24), oval20(56,0,0,34,26), oval20(65,0,0,33,25), oval20(78,0,0,31,24), oval20(94,0,0,32,25), oval20(105,0,0,34,25), oval20(113,0,0,31,22), oval20(118,0,0,21,17), oval20(120,0,0,12,11)],segs=20) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+
+# girl / chest
+girlNeck48 = cyl(10,17,segs=16,axis=z) | move(0,0,122) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlStand49 = cyl(15.3,7,segs=16,axis=z) | move(0,0,119) | move(-104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+girlPlacket50 = box(6.4,2,22) | bevel(all,0.54,segs=2) | rot(-5,0,0) | move(0,-24.6,102) | move(-104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+girlButton51 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-26.0,96) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlButton52 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-25.433,103) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlButton53 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-24.866,110) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlCollar54 = loft([oval12(106.8,-11,-25,1,1), oval12(112,-10,-22,5.5,2), oval12(118,-10,-16,9.2,4.3), oval12(122,-8,-10,6,4.2)],segs=12) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlCollar55 = loft([oval12(106.8,11,-25,1,1), oval12(112,10,-22,5.5,2), oval12(118,10,-16,9.2,4.3), oval12(122,8,-10,6,4.2)],segs=12) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+girlHeadBand56 = tube([(-16,-19,112),(-19,0,120),(-11,14,120),(0,18,120),(11,14,120),(19,0,120),(16,-19,112)],r=2.8) | move(-104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+girlEarCup57 = sphere(1,segs=16,rings=8) | scale(5.8,9.1,10.6) | rot(0,17,0) | move(-14.7,-20.5,114) | move(-104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+girlShell58 = sphere(1,segs=16,rings=8) | scale(4.4,8,9.4) | rot(0,17,0) | move(-20.2,-20,114) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlInset59 = sphere(1,segs=16,rings=8) | scale(1.4,4.7,5.2) | rot(0,17,0) | move(-24,-20,114) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlEarCup60 = sphere(1,segs=16,rings=8) | scale(5.8,9.1,10.6) | rot(0,-17,0) | move(14.7,-20.5,114) | move(-104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+girlShell61 = sphere(1,segs=16,rings=8) | scale(4.4,8,9.4) | rot(0,-17,0) | move(20.2,-20,114) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlInset62 = sphere(1,segs=16,rings=8) | scale(1.4,4.7,5.2) | rot(0,-17,0) | move(24,-20,114) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlEmbroideredPatch63 = sphere(1,segs=16,rings=8) | scale(8.1,2.54,8.51) | rot(0,0,19) | move(13.3,-22.73,95) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlLaurel64 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-25,0) | move(10.3113,-25.5562,89.9965) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel65 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-7,0) | move(8.68,-26.1108,91.6159) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel66 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,11,0) | move(7.7832,-26.4157,93.7733) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel67 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,29,0) | move(7.7636,-26.4224,96.1258) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel68 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,47,0) | move(8.6242,-26.1298,98.2992) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel69 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,65,0) | move(10.2282,-25.5844,99.9482) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel70 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,25,0) | move(16.2887,-23.5238,89.9965) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel71 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,7,0) | move(17.92,-22.9692,91.6159) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel72 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-11,0) | move(18.8168,-22.6643,93.7733) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel73 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-29,0) | move(18.8364,-22.6576,96.1258) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel74 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-47,0) | move(17.9758,-22.9502,98.2992) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLaurel75 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-65,0) | move(16.3718,-23.4956,99.9482) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlBadge76 = box(5,1.09,7) | bevel(all,0.26,segs=2) | rot(0,0,18) | move(13.3,-25.14,95) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlSeal77 = box(2.8,0.72,4.9) | bevel(all,0.21,segs=2) | rot(0,0,18) | move(13.26,-25.75,95) | move(-104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+girlStar78 = box(1.47,0.68,1.47) | bevel(all,0.14,segs=2) | rot(0,45,0) | move(13.17,-26.23,95) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+girlYear79 = box(6.2,1.77,1.71) | bevel(all,0.33,segs=2) | rot(0,0,18) | move(13.25,-24.36,88.7) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlLetters80 = text3d("HUST",height=7,depth=3.7) | rot(90,0,180) | move(0,25.6,90) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+
+# girl / hips
+girlWaist81 = loft([oval16(39,0,0,21,13), oval16(42,0,0,27,17), oval16(47,0,0,29,21), oval16(56,0,0,30,23), oval16(61,0,0,28,22)],segs=16) | move(-104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+girlSkirt82 = loft([oval20(38,0,0,39,31), oval20(40,0,0,39,31), oval20(62,0,0,32,25), oval20(65,0,0,31.7,25)],segs=20) | move(-104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+girlBand83 = loft([oval20(54.1,0,0,35,27.1), oval20(65,0,0,33.5,25.65)],segs=20) | move(-104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+girlPleat84 = loft([oval8(37.6,36.0,0.0,4.12,4.1), oval8(40,36.0,0.0,4.32,4.4), oval8(57.8,30.25,0.0,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat85 = loft([oval8(37.6,32.4349,12.1487,4.12,4.1), oval8(40,32.4349,12.1487,4.32,4.4), oval8(57.8,27.2543,9.7624,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat86 = loft([oval8(37.6,22.4456,21.8913,4.12,4.1), oval8(40,22.4456,21.8913,4.32,4.4), oval8(57.8,18.8606,17.5912,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat87 = loft([oval8(37.6,8.0108,27.298,4.12,4.1), oval8(40,8.0108,27.298,4.32,4.4), oval8(57.8,6.7313,21.9359,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat88 = loft([oval8(37.6,-8.0108,27.298,4.12,4.1), oval8(40,-8.0108,27.298,4.32,4.4), oval8(57.8,-6.7313,21.9359,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat89 = loft([oval8(37.6,-22.4456,21.8913,4.12,4.1), oval8(40,-22.4456,21.8913,4.32,4.4), oval8(57.8,-18.8606,17.5912,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat90 = loft([oval8(37.6,-32.4349,12.1487,4.12,4.1), oval8(40,-32.4349,12.1487,4.32,4.4), oval8(57.8,-27.2543,9.7624,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat91 = loft([oval8(37.6,-36.0,0.0,4.12,4.1), oval8(40,-36.0,0.0,4.32,4.4), oval8(57.8,-30.25,0.0,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat92 = loft([oval8(37.6,-32.4349,-12.1487,4.12,4.1), oval8(40,-32.4349,-12.1487,4.32,4.4), oval8(57.8,-27.2543,-9.7624,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat93 = loft([oval8(37.6,-22.4456,-21.8913,4.12,4.1), oval8(40,-22.4456,-21.8913,4.32,4.4), oval8(57.8,-18.8606,-17.5912,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat94 = loft([oval8(37.6,-8.0108,-27.298,4.12,4.1), oval8(40,-8.0108,-27.298,4.32,4.4), oval8(57.8,-6.7313,-21.9359,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat95 = loft([oval8(37.6,8.0108,-27.298,4.12,4.1), oval8(40,8.0108,-27.298,4.32,4.4), oval8(57.8,6.7313,-21.9359,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat96 = loft([oval8(37.6,22.4456,-21.8913,4.12,4.1), oval8(40,22.4456,-21.8913,4.32,4.4), oval8(57.8,18.8606,-17.5912,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+girlPleat97 = loft([oval8(37.6,32.4349,-12.1487,4.12,4.1), oval8(40,32.4349,-12.1487,4.32,4.4), oval8(57.8,27.2543,-9.7624,3.35,3.5)],segs=8) | move(-104,0,0) | mat("m303147", color=(0.1882,0.1922,0.2784), roughness=0.69)
+
+# girl / upperleg.r
+girlThigh98 = loft([oval16(27.6,-17.095,0,10,10), oval16(33,-17.095,0,11.1,10.8), oval16(46,-17.095,0,12.4,12.6), oval16(53,-17.095,0,10.5,10.65)],segs=16) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / lowerleg.r
+girlCalf99 = loft([oval16(13,-17.095,0,10,10.35), oval16(17,-17.095,0,10.9,11), oval16(25,-17.095,0,11.1,11.45), oval16(29,-17.095,0,10.1,10.4)],segs=16) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlSock100 = cyl(11.4,2,segs=16,axis=z) | move(-17.095,0,26) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlStripe101 = cyl(11.57,1.1,segs=16,axis=z) | move(-17.095,0,22) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+
+# girl / foot.r
+girlHeel102 = loft([oval16(3,-17.095,0,12,11), oval16(10,-17.095,0,12.2,12.3), oval16(16,-17.095,1,11.9,11.87), oval16(18,-17.095,1,11.1,11)],segs=16) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlBoot103 = box(24.5,38,12.9) | bevel(all,5.7,segs=2) | move(-17.095,-7,8) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlSole104 = box(25,40.4,4.48) | bevel(all,1.8,segs=2) | move(-17.095,-7.9,2.24) | move(-104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+girlToe105 = sphere(1,segs=16,rings=8) | scale(11.78,8.2,5) | move(-17.095,-20,7.65) | move(-104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+girlLace106 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(-17.095,-10,14.47) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlLace107 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(-17.095,-15,14.47) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlHeelTab108 = box(4,2.21,6.87) | bevel(all,0.75,segs=2) | move(-17.095,12.3,13) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+
+# girl / upperarm.r
+girlSleeve109 = sphere(1,segs=16,rings=8) | scale(15,14.75,14.6) | move(-31,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlHem110 = cyl(13.9,5,segs=16,axis=x) | move(-43,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+girlThread111 = cyl(14,0.89,segs=16,axis=x) | move(-44.7,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+
+# girl / lowerarm.r
+girlElbow112 = sphere(1,segs=16,rings=8) | scale(10.5,10.3,10.48) | move(-48,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlForearm113 = cone(10.53,8.55,23.3,segs=16) | rot(0,-90,0) | move(-60.45,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / wrist.r
+girlWrist114 = cyl(8.66,10.4,segs=16,axis=x) | move(-74.1,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlBracelet115 = cyl(9.13,2.43,segs=16,axis=x) | move(-73,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+
+# girl / hand.r
+girlHand116 = sphere(1,segs=16,rings=8) | scale(10.95,9.91,10.05) | move(-86.17,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlThumb117 = sphere(1,segs=16,rings=8) | scale(5.72,5.37,4.47) | rot(0,28,0) | move(-82.8,-7.49,115.06) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / upperleg.l
+girlThigh118 = loft([oval16(27.6,17.095,0,10,10), oval16(33,17.095,0,11.1,10.8), oval16(46,17.095,0,12.4,12.6), oval16(53,17.095,0,10.5,10.65)],segs=16) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / lowerleg.l
+girlCalf119 = loft([oval16(13,17.095,0,10,10.35), oval16(17,17.095,0,10.9,11), oval16(25,17.095,0,11.1,11.45), oval16(29,17.095,0,10.1,10.4)],segs=16) | move(-104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+girlSock120 = cyl(11.4,2,segs=16,axis=z) | move(17.095,0,26) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlStripe121 = cyl(11.57,1.1,segs=16,axis=z) | move(17.095,0,22) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+
+# girl / foot.l
+girlHeel122 = loft([oval16(3,17.095,0,12,11), oval16(10,17.095,0,12.2,12.3), oval16(16,17.095,1,11.9,11.87), oval16(18,17.095,1,11.1,11)],segs=16) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlBoot123 = box(24.5,38,12.9) | bevel(all,5.7,segs=2) | move(17.095,-7,8) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlSole124 = box(25,40.4,4.48) | bevel(all,1.8,segs=2) | move(17.095,-7.9,2.24) | move(-104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+girlToe125 = sphere(1,segs=16,rings=8) | scale(11.78,8.2,5) | move(17.095,-20,7.65) | move(-104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+girlLace126 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(17.095,-10,14.47) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlLace127 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(17.095,-15,14.47) | move(-104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+girlHeelTab128 = box(4,2.21,6.87) | bevel(all,0.75,segs=2) | move(17.095,12.3,13) | move(-104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+
+# girl / upperarm.l
+girlSleeve129 = sphere(1,segs=16,rings=8) | scale(15,14.75,14.6) | move(31,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+girlHem130 = cyl(13.9,5,segs=16,axis=x) | move(43,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+girlThread131 = cyl(14,0.89,segs=16,axis=x) | move(44.7,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+
+# girl / lowerarm.l
+girlElbow132 = sphere(1,segs=16,rings=8) | scale(10.5,10.3,10.48) | move(48,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlForearm133 = cone(10.53,8.55,23.3,segs=16) | rot(0,90,0) | move(60.45,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / wrist.l
+girlWrist134 = cyl(8.66,10.4,segs=16,axis=x) | move(74.1,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# girl / hand.l
+girlHand135 = sphere(1,segs=16,rings=8) | scale(10.95,9.91,10.05) | move(86.17,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+girlThumb136 = sphere(1,segs=16,rings=8) | scale(5.72,5.37,4.47) | rot(0,-28,0) | move(82.8,-7.49,115.06) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(-104,0,0) | mat("mffca9f", color=(1.0,0.7922,0.6235), roughness=0.69)
+
+# boy / head
+boyFace137 = loft([oval24(124,0,-1,15,14), oval24(126,0,-1,26,23), oval24(131,0,-1,36,30), oval24(138,0,-1,43,35), oval24(147,0,-1,47,39), oval24(159,0,-1,48,40), oval24(173,0,-1,48,40), oval24(187,0,0,45,38), oval24(201,0,0,35,31), oval24(209,0,1,16,14)],segs=24) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyHairBack138 = sphere(1,segs=24,rings=12) | scale(52,41,47) | move(0,10,171) | move(104,0,0) | mat("m1a1924", color=(0.102,0.098,0.1412), roughness=0.69)
+boyCrown139 = sphere(1,segs=24,rings=12) | scale(51,43,34) | move(0,2,186) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyEar140 = sphere(1,segs=16,rings=8) | scale(7.1,6.7,9) | move(-47,-1,147) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyEarTint141 = sphere(1,segs=16,rings=8) | scale(3.7,2,5) | move(-48,-6,147) | move(104,0,0) | mat("me78b74", color=(0.9059,0.5451,0.4549), roughness=0.69)
+boyEyeWhite142 = sphere(1,segs=20,rings=10) | scale(10,2.3,8.3) | rot(0,0,-21) | move(-18.6,-36.42,153.6) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyIris143 = sphere(1,segs=20,rings=10) | scale(7,1.56,8.3) | rot(0,0,-21) | move(-18.3,-38.12,153.6) | move(104,0,0) | mat("m532427", color=(0.3255,0.1412,0.1529), roughness=0.69)
+boyAmber144 = sphere(1,segs=16,rings=8) | scale(5.37,0.93,4.4) | rot(0,0,-21) | move(-18.2,-39.13,150.7) | move(104,0,0) | mat("maf5130", color=(0.6863,0.3176,0.1882), roughness=0.69)
+boyPupil145 = sphere(1,segs=16,rings=8) | scale(4.65,1.09,6) | rot(0,0,-21) | move(-18.2,-39.29,155) | move(104,0,0) | mat("m28151f", color=(0.1569,0.0824,0.1216), roughness=0.69)
+boyGlint146 = sphere(1,segs=12,rings=8) | scale(1.93,0.74,1.97) | rot(0,0,-21) | move(-20.75,-39.45,157.75) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyGlint147 = sphere(1,segs=12,rings=8) | scale(0.86,0.46,0.86) | move(-16.05,-40.79,149.45) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyEyeLine148 = sphere(1,segs=16,rings=8) | scale(10.1,1.58,1.85) | rot(0,7,-21) | move(-18.6,-37.24,161.2) | move(104,0,0) | mat("m1a1924", color=(0.102,0.098,0.1412), roughness=0.69)
+boyBrow149 = sphere(1,segs=16,rings=8) | scale(8.6,1.66,2.01) | rot(0,12,-21) | move(-18.7,-37.12,168) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyCheek150 = sphere(1,segs=16,rings=8) | scale(5.7,1.32,1.82) | rot(0,0,-35) | move(-30,-30.06,145) | move(104,0,0) | mat("mec8e7b", color=(0.9255,0.5569,0.4824), roughness=0.69)
+boyTuft151 = loft([oval12(146,-44,-13,1,1), oval12(162,-45,-12,5.2,9), oval12(182,-41,-11,10.6,16), oval12(193,-37,-9,8,13), oval12(202,-31,-8,5,9)],segs=12) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyTuft152 = loft([oval12(166,-52,-7,0.41,0.61), oval12(179,-45,-16,6.6,8), oval12(196,-36,-20,11,9), oval12(209,-24,-14,10,10)],segs=12) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyTuft153 = loft([oval12(159,-46,12,1.2,1), oval12(171,-49,7,5,8), oval12(185,-45,6,6.5,10)],segs=12) | move(104,0,0) | mat("m1a1924", color=(0.102,0.098,0.1412), roughness=0.69)
+boyEar154 = sphere(1,segs=16,rings=8) | scale(7.1,6.7,9) | move(47,-1,147) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyEarTint155 = sphere(1,segs=16,rings=8) | scale(3.7,2,5) | move(48,-6,147) | move(104,0,0) | mat("me78b74", color=(0.9059,0.5451,0.4549), roughness=0.69)
+boyEyeWhite156 = sphere(1,segs=20,rings=10) | scale(10,2.3,8.3) | rot(0,0,21) | move(18.6,-36.42,153.6) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyIris157 = sphere(1,segs=20,rings=10) | scale(7,1.56,8.3) | rot(0,0,21) | move(18.3,-38.12,153.6) | move(104,0,0) | mat("m532427", color=(0.3255,0.1412,0.1529), roughness=0.69)
+boyAmber158 = sphere(1,segs=16,rings=8) | scale(5.37,0.93,4.4) | rot(0,0,21) | move(18.2,-39.13,150.7) | move(104,0,0) | mat("maf5130", color=(0.6863,0.3176,0.1882), roughness=0.69)
+boyPupil159 = sphere(1,segs=16,rings=8) | scale(4.65,1.09,6) | rot(0,0,21) | move(18.2,-39.29,155) | move(104,0,0) | mat("m28151f", color=(0.1569,0.0824,0.1216), roughness=0.69)
+boyGlint160 = sphere(1,segs=12,rings=8) | scale(1.93,0.74,1.97) | rot(0,0,21) | move(16.05,-41.09,157.75) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyGlint161 = sphere(1,segs=12,rings=8) | scale(0.86,0.46,0.86) | move(20.75,-39.17,149.45) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyEyeLine162 = sphere(1,segs=16,rings=8) | scale(10.1,1.58,1.85) | rot(0,-7,21) | move(18.6,-37.24,161.2) | move(104,0,0) | mat("m1a1924", color=(0.102,0.098,0.1412), roughness=0.69)
+boyBrow163 = sphere(1,segs=16,rings=8) | scale(8.6,1.66,2.01) | rot(0,-12,21) | move(18.7,-37.12,168) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyCheek164 = sphere(1,segs=16,rings=8) | scale(5.7,1.32,1.82) | rot(0,0,35) | move(30,-30.06,145) | move(104,0,0) | mat("mec8e7b", color=(0.9255,0.5569,0.4824), roughness=0.69)
+boyTuft165 = loft([oval12(146,44,-13,1,1), oval12(162,45,-12,5.2,9), oval12(182,41,-11,10.6,16), oval12(193,37,-9,8,13), oval12(202,31,-8,5,9)],segs=12) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyTuft166 = loft([oval12(166,52,-7,0.41,0.61), oval12(179,45,-16,6.6,8), oval12(196,36,-20,11,9), oval12(209,24,-14,10,10)],segs=12) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyTuft167 = loft([oval12(159,46,12,1.2,1), oval12(171,49,7,5,8), oval12(185,45,6,6.5,10)],segs=12) | move(104,0,0) | mat("m1a1924", color=(0.102,0.098,0.1412), roughness=0.69)
+boyFringe168 = loft([oval16(168,-28,-32,0.35,0.5), oval16(175,-18,-38,10,6.4), oval16(187,-3,-40,18,7), oval16(202,6,-33,12,9), oval16(210,12,-23,4,4)],segs=16) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyFringe169 = loft([oval16(174,-48,-16,0.51,0.51), oval16(181,-36,-28,12,8), oval16(194,-21,-34,17,11), oval16(205,-9,-27,18,10), oval16(215,5,-13,10,6), oval16(217,12,-6,3,4)],segs=16) | move(104,0,0) | mat("m32303d", color=(0.1961,0.1882,0.2392), roughness=0.69)
+boyFringe170 = loft([oval16(165,40,-23,0.46,0.43), oval16(181,30,-34,12,9), oval16(195,19,-34,12,10), oval16(207,12,-25,4,4)],segs=16) | move(104,0,0) | mat("m22212d", color=(0.1333,0.1294,0.1765), roughness=0.69)
+boyCowlick171 = loft([oval16(206,0,0,13,10), oval16(218,-11,1,9,5), oval16(224,-21,2,1,1)],segs=16) | move(104,0,0) | mat("m32303d", color=(0.1961,0.1882,0.2392), roughness=0.69)
+boySmile172 = tube([(-7,-36.9,140.5),(-4,-36.85,139),(1,-36.7,138.6),(5,-36.95,139.4),(7,-37,140.8)],r=0.8) | move(104,0,0) | mat("m762635", color=(0.4627,0.149,0.2078), roughness=0.69)
+
+# boy / spine
+boyPolo173 = loft([oval20(54,0,0,31,24), oval20(56,0,0,34,26), oval20(65,0,0,33,25), oval20(78,0,0,31,24), oval20(94,0,0,32,25), oval20(105,0,0,34,25), oval20(113,0,0,31,22), oval20(118,0,0,21,17), oval20(120,0,0,12,11)],segs=20) | move(104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+boySeam174 = loft([oval20(55,0,0,34,26), oval20(56.7,0,0,34.1,26.2)],segs=20) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+
+# boy / chest
+boyNeck175 = cyl(10,17,segs=16,axis=z) | move(0,0,122) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyStand176 = cyl(15.3,7,segs=16,axis=z) | move(0,0,119) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+boyPlacket177 = box(6.4,2,22) | bevel(all,0.54,segs=2) | rot(-5,0,0) | move(0,-24.6,102) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+boyButton178 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-26.0,96) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+boyButton179 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-25.433,103) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+boyButton180 = sphere(1,segs=12,rings=8) | scale(1.51,0.92,1.54) | move(0,-24.866,110) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+boyCollar181 = loft([oval12(106.8,-11,-25,1,1), oval12(112,-10,-22,5.5,2), oval12(118,-10,-16,9.2,4.3), oval12(122,-8,-10,6,4.2)],segs=12) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+boyCollar182 = loft([oval12(106.8,11,-25,1,1), oval12(112,10,-22,5.5,2), oval12(118,10,-16,9.2,4.3), oval12(122,8,-10,6,4.2)],segs=12) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+boyPack183 = box(54,32,63) | bevel(all,8,segs=2) | move(0,28,86) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+boyPocket184 = box(42,14,35) | bevel(all,5,segs=2) | move(0,44,78) | move(104,0,0) | mat("m373b54", color=(0.2157,0.2314,0.3294), roughness=0.69)
+boyZipper185 = box(2,2,6) | bevel(all,0.55,segs=2) | move(11,51,84) | move(104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+boyStrap186 = tube([(-18,24,107),(-21,6,117),(-21,-9,116),(-23,-19,105),(-26,-17,86),(-29,-10,76),(-30,6,72),(-23,25,74)],r=3.18) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boyBuckle187 = box(7.3,3,5.2) | bevel(all,0.65,segs=2) | rot(0,-8,0) | move(-24.6,-20,96) | move(104,0,0) | mat("m525464", color=(0.3216,0.3294,0.3922), roughness=0.69)
+boyStrap188 = tube([(18,24,107),(21,6,117),(21,-9,116),(23,-19,105),(26,-17,86),(29,-10,76),(30,6,72),(23,25,74)],r=3.18) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boyBuckle189 = box(7.3,3,5.2) | bevel(all,0.65,segs=2) | rot(0,8,0) | move(24.6,-20,96) | move(104,0,0) | mat("m525464", color=(0.3216,0.3294,0.3922), roughness=0.69)
+boyEmbroideredPatch190 = sphere(1,segs=16,rings=8) | scale(8.1,2.54,8.51) | rot(0,0,19) | move(13.3,-22.73,95) | move(104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+boyLaurel191 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-25,0) | move(10.3113,-25.5562,89.9965) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel192 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-7,0) | move(8.68,-26.1108,91.6159) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel193 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,11,0) | move(7.7832,-26.4157,93.7733) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel194 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,29,0) | move(7.7636,-26.4224,96.1258) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel195 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,47,0) | move(8.6242,-26.1298,98.2992) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel196 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,65,0) | move(10.2282,-25.5844,99.9482) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel197 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,25,0) | move(16.2887,-23.5238,89.9965) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel198 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,7,0) | move(17.92,-22.9692,91.6159) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel199 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-11,0) | move(18.8168,-22.6643,93.7733) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel200 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-29,0) | move(18.8364,-22.6576,96.1258) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel201 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-47,0) | move(17.9758,-22.9502,98.2992) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyLaurel202 = sphere(1,segs=8,rings=8) | scale(0.76,0.96,1.55) | rot(0,-65,0) | move(16.3718,-23.4956,99.9482) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boyBadge203 = box(5,1.09,7) | bevel(all,0.26,segs=2) | rot(0,0,18) | move(13.3,-25.14,95) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+boySeal204 = box(2.8,0.72,4.9) | bevel(all,0.21,segs=2) | rot(0,0,18) | move(13.26,-25.75,95) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+boyStar205 = box(1.47,0.68,1.47) | bevel(all,0.14,segs=2) | rot(0,45,0) | move(13.17,-26.23,95) | move(104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+boyYear206 = box(6.2,1.77,1.71) | bevel(all,0.33,segs=2) | rot(0,0,18) | move(13.25,-24.36,88.7) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+
+# boy / hips
+boyWaist207 = loft([oval16(39,0,0,21,13), oval16(42,0,0,27,17), oval16(47,0,0,29,21), oval16(56,0,0,30,23), oval16(61,0,0,28,22)],segs=16) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+
+# boy / upperleg.r
+boyThigh208 = loft([oval16(27.6,-17.095,0,10,10), oval16(33,-17.095,0,11.1,10.8), oval16(46,-17.095,0,12.4,12.6), oval16(53,-17.095,0,10.5,10.65)],segs=16) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+
+# boy / lowerleg.r
+boyCalf209 = loft([oval16(13,-17.095,0,10,10.35), oval16(17,-17.095,0,10.9,11), oval16(25,-17.095,0,11.1,11.45), oval16(29,-17.095,0,10.1,10.4)],segs=16) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+boySock210 = cyl(11.4,2,segs=16,axis=z) | move(-17.095,0,23) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+
+# boy / foot.r
+boyHeel211 = loft([oval16(3,-17.095,0,12,11), oval16(10,-17.095,0,12.2,12.3), oval16(16,-17.095,1,11.9,11.87), oval16(18,-17.095,1,11.1,11)],segs=16) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boyBoot212 = box(24.5,38,12.9) | bevel(all,5.7,segs=2) | move(-17.095,-7,8) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boySole213 = box(25,40.4,4.48) | bevel(all,1.8,segs=2) | move(-17.095,-7.9,2.24) | move(104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+boyToe214 = sphere(1,segs=16,rings=8) | scale(11.78,8.2,5) | move(-17.095,-20,7.65) | move(104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+boyLace215 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(-17.095,-10,14.47) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyLace216 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(-17.095,-15,14.47) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyHeelTab217 = box(4,2.21,6.87) | bevel(all,0.75,segs=2) | move(-17.095,12.3,13) | move(104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+
+# boy / upperarm.r
+boySleeve218 = sphere(1,segs=16,rings=8) | scale(15,14.75,14.6) | move(-31,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+boyHem219 = cyl(13.9,5,segs=16,axis=x) | move(-43,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+boyThread220 = cyl(14,0.89,segs=16,axis=x) | move(-44.7,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+
+# boy / lowerarm.r
+boyElbow221 = sphere(1,segs=16,rings=8) | scale(10.5,10.3,10.48) | move(-48,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyForearm222 = cone(10.53,8.55,23.3,segs=16) | rot(0,-90,0) | move(-60.45,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+
+# boy / wrist.r
+boyWrist223 = cyl(8.66,10.4,segs=16,axis=x) | move(-74.1,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+
+# boy / hand.r
+boyHand224 = sphere(1,segs=16,rings=8) | scale(10.95,9.91,10.05) | move(-86.17,0,110.676) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyThumb225 = sphere(1,segs=16,rings=8) | scale(5.72,5.37,4.47) | rot(0,28,0) | move(-82.8,-7.49,115.06) | move(21.201,0,-110.676) | rot(0,-1*angle,0) | move(-21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+
+# boy / upperleg.l
+boyThigh226 = loft([oval16(27.6,17.095,0,10,10), oval16(33,17.095,0,11.1,10.8), oval16(46,17.095,0,12.4,12.6), oval16(53,17.095,0,10.5,10.65)],segs=16) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+
+# boy / lowerleg.l
+boyCalf227 = loft([oval16(13,17.095,0,10,10.35), oval16(17,17.095,0,10.9,11), oval16(25,17.095,0,11.1,11.45), oval16(29,17.095,0,10.1,10.4)],segs=16) | move(104,0,0) | mat("m242536", color=(0.1412,0.1451,0.2118), roughness=0.69)
+boySock228 = cyl(11.4,2,segs=16,axis=z) | move(17.095,0,23) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+
+# boy / foot.l
+boyHeel229 = loft([oval16(3,17.095,0,12,11), oval16(10,17.095,0,12.2,12.3), oval16(16,17.095,1,11.9,11.87), oval16(18,17.095,1,11.1,11)],segs=16) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boyBoot230 = box(24.5,38,12.9) | bevel(all,5.7,segs=2) | move(17.095,-7,8) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boySole231 = box(25,40.4,4.48) | bevel(all,1.8,segs=2) | move(17.095,-7.9,2.24) | move(104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+boyToe232 = sphere(1,segs=16,rings=8) | scale(11.78,8.2,5) | move(17.095,-20,7.65) | move(104,0,0) | mat("mfff5e3", color=(1.0,0.9608,0.8902), roughness=0.69)
+boyLace233 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(17.095,-10,14.47) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyLace234 = box(16,2.45,1.75) | bevel(all,0.81,segs=2) | move(17.095,-15,14.47) | move(104,0,0) | mat("mfffafa", color=(1.0,0.9804,0.9804), roughness=0.69)
+boyHeelTab235 = box(4,2.21,6.87) | bevel(all,0.75,segs=2) | move(17.095,12.3,13) | move(104,0,0) | mat("mffc66a", color=(1.0,0.7765,0.4157), roughness=0.69)
+
+# boy / upperarm.l
+boySleeve236 = sphere(1,segs=16,rings=8) | scale(15,14.75,14.6) | move(31,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mb81229", color=(0.7216,0.0706,0.1608), roughness=0.69)
+boyHem237 = cyl(13.9,5,segs=16,axis=x) | move(43,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("m890b21", color=(0.5373,0.0431,0.1294), roughness=0.69)
+boyThread238 = cyl(14,0.89,segs=16,axis=x) | move(44.7,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("md51c32", color=(0.8353,0.1098,0.1961), roughness=0.69)
+
+# boy / lowerarm.l
+boyElbow239 = sphere(1,segs=16,rings=8) | scale(10.5,10.3,10.48) | move(48,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyForearm240 = cone(10.53,8.55,23.3,segs=16) | rot(0,90,0) | move(60.45,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+
+# boy / wrist.l
+boyWrist241 = cyl(8.66,10.4,segs=16,axis=x) | move(74.1,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyWatch242 = cyl(10.3,7.6,segs=16,axis=x) | move(71,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("m191a27", color=(0.098,0.102,0.1529), roughness=0.69)
+boyRim243 = cyl(5.85,2,segs=16,axis=y) | move(71,-10,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("m898597", color=(0.5373,0.5216,0.5922), roughness=0.69)
+boyDial244 = cyl(4.63,1,segs=16,axis=y) | move(71,-11.1,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("m101725", color=(0.0627,0.0902,0.1451), roughness=0.69)
+boyTime245 = tube([(69,-11.72,112),(71,-11.72,110.67),(73,-11.72,113.35)],r=0.44) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mfff3da", color=(1.0,0.9529,0.8549), roughness=0.69)
+
+# boy / hand.l
+boyHand246 = sphere(1,segs=16,rings=8) | scale(10.95,9.91,10.05) | move(86.17,0,110.676) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
+boyThumb247 = sphere(1,segs=16,rings=8) | scale(5.72,5.37,4.47) | rot(0,-28,0) | move(82.8,-7.49,115.06) | move(-21.201,0,-110.676) | rot(0,1*angle,0) | move(21.201,0,110.676) | move(104,0,0) | mat("mf3b082", color=(0.9529,0.6902,0.5098), roughness=0.69)
