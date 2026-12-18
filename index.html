@@ -10,6 +10,9 @@
   <nav aria-label="モデル選択">
     <button>ポンプ</button><button>ロケット</button><button>パソコン</button>
   </nav>
+  <section aria-label="表示モード">
+    <button>外観</button><button>内部</button><button>分解図</button>
+  </section>
   <main>
     <img id="photo" alt="" /><model-viewer
       id="model"
@@ -22,10 +25,14 @@
     ><button id="reset">↻ 初期位置</button>
   </main>
   <h1></h1>
+  <p id="description"></p>
   <p id="info" role="status"></p>
   <footer>
     <a id="file" download>3Dモデル ↓</a><a id="source">Scultaコード</a
     ><a id="extra"></a>
   </footer>
+  <p class="note">
+    構造を説明するための概念モデルです。内部の配置は模式的に示しています。
+  </p>
   <script type="module" src="src/gallery.js"></script>
 </html>

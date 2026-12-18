@@ -21,3 +21,16 @@ Viewer: Google model-viewer 4.0.0. See vendor/MODEL-VIEWER-LICENSE.txt.
 - `vendor/` — 3Dビューアとライセンス
 
 モデルを追加する場合は、同名のフォルダーに .txt、.glb、.png を置き、gallery.js の models 配列と index.html の nav に同じ順序で項目を追加してください。
+
+## 外観・内部・分解図
+
+各表示の「Scultaコード」で、その状態を生成した Sculta-Pipe を開けます。例 [ポンプ内部](https://ledinhtuyen.github.io/sculta-demo/#pump/inside) ・ [ロケット分解図](https://ledinhtuyen.github.io/sculta-demo/#rocket/exploded) ・ [PC内部](https://ledinhtuyen.github.io/sculta-demo/#computer/inside)
+
+Node.js と Bash を用意し、sculta-demo の直下で実行します。全モデルの GLB と PNG が更新されます。既に隣に sculta がある場合は clone を省略してください。
+
+```sh
+git clone https://github.com/wrong-nebula/sculta.git ../sculta
+bash scripts/build.sh
+```
+
+別の場所にある場合は環境変数 SCULTA_CLI に bin/sculta.mjs の絶対パスを指定してください。
