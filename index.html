@@ -1,23 +1,25 @@
 <!doctype html>
-<html lang="ja">
+<html lang="vi">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SCULTA — 3D ギャラリー</title>
+  <title>SCULTA — 3D & CAD</title>
   <link rel="stylesheet" href="src/gallery.css" />
 
   <script type="module" src="vendor/viewer.js"></script>
-  <header>SCULTA <small>3D GALLERY</small></header>
-  <nav aria-label="モデル選択">
+  <header>SCULTA <small>3D / CAD</small><a id="lang"></a></header>
+  <nav aria-label="Mô hình">
     <button>ポンプ</button><button>ロケット</button><button>パソコン</button>
   </nav>
-  <section aria-label="表示モード">
-    <button>外観</button><button>内部</button><button>分解図</button>
+  <section aria-label="Góc xem">
+    <button>外観</button><button>内部</button><button>分解図</button
+    ><button>Chi tiết</button>
   </section>
   <main>
     <img id="photo" alt="" /><model-viewer
       id="model"
       camera-controls
       touch-action="none"
+      min-field-of-view="6deg"
       exposure=".78"
       shadow-intensity=".65"
       interaction-prompt="none"
@@ -28,11 +30,9 @@
   <p id="description"></p>
   <p id="info" role="status"></p>
   <footer>
-    <a id="file" download>3Dモデル ↓</a><a id="source">Scultaコード</a
-    ><a id="extra"></a>
+    <a id="cad" download></a><a id="drawing"></a> <a id="file" download>GLB ↓</a
+    ><a id="source"></a>
   </footer>
-  <p class="note">
-    構造を説明するための概念モデルです。内部の配置は模式的に示しています。
-  </p>
+  <p class="note"></p>
   <script type="module" src="src/gallery.js"></script>
 </html>

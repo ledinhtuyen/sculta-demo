@@ -34,3 +34,11 @@ bash scripts/build.sh
 ```
 
 別の場所にある場合は環境変数 SCULTA_CLI に bin/sculta.mjs の絶対パスを指定してください。
+
+## CAD và chế độ chi tiết
+
+Mở [vòng bi](https://ledinhtuyen.github.io/sculta-demo/#pump/detail), [vệ tinh](https://ledinhtuyen.github.io/sculta-demo/#rocket/detail) hoặc [bo mạch](https://ledinhtuyen.github.io/sculta-demo/#computer/detail). Dùng `?lang=ja` trước dấu # để hiển thị tiếng Nhật.
+
+Mỗi cảnh có mã Sculta-Pipe (.txt), mô hình web (.glb), ảnh (.png), bản vẽ kích thước (.svg) và mô hình khối STEP AP214 (.step) theo mm. Bản tách rời ghi lại vị trí đã tách. Các cảnh mô tả cấu tạo, không dùng trực tiếp để chế tạo.
+
+Chạy `bash scripts/build.sh` để tái tạo các tệp với Sculta (phiên bản đã thử bdf8553). Cài cadquery-ocp rồi chạy `python scripts/check_cad.py` để kiểm tra số khối, tính hợp lệ hình học từng khối bằng Open CASCADE và cú pháp SVG. Phép kiểm tra này không đánh giá giao thoa giữa các chi tiết hoặc dung sai lắp ghép.
