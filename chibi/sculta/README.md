@@ -11,4 +11,4 @@ Hai nhân vật được dựng mới bằng Sculta-Pipe dựa trên các mốc 
 node ../../../sculta/bin/sculta.mjs eval --strict --scene --out female.glb --render female.png --view front --size 920 female.txt
 ```
 
-GLB là mô hình tĩnh. Blender được dùng để gắn xương cho các tệp FBX từ GLB ở T-pose. Mỗi nhân vật có 23 xương với trọng số cứng theo chi tiết. Không có clip chuyển động. Có thể cần tinh chỉnh trọng số ở vai, khuỷu, hông và đầu gối khi tạo các tư thế gập sâu. Chưa kiểm thử tương thích trực tiếp với clip của bên thứ ba.
+Mỗi GLB là một lưới kín (hợp các chi tiết bằng union; bản cặp đôi có hai vỏ). male.txt cần chạy không có --strict. GLB là mô hình tĩnh. Blender được dùng để gắn xương cho các tệp FBX từ GLB T-pose cũ (nhiều mesh rời), nên FBX chưa khớp lưới mới. Mỗi nhân vật có 23 xương với trọng số cứng theo chi tiết. Không có clip chuyển động. Có thể cần tinh chỉnh trọng số ở vai, khuỷu, hông và đầu gối khi tạo các tư thế gập sâu. Chưa kiểm thử tương thích trực tiếp với clip của bên thứ ba.
