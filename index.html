@@ -1,42 +1,31 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCULTA — 3D ギャラリー</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#101c28;color:white;font:15px system-ui;padding:0 16px 22px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:20px 0;font:700 14px monospace;letter-spacing:2px}small{color:#77e7d6}nav{margin-bottom:14px}button{background:#223342;color:white;border:0;border-radius:12px;padding:14px 0;font:bold 14px system-ui;flex:1}button[aria-pressed=true]{color:#102532;background:#82efda}main{position:relative;height:60vh;height:60svh;min-height:300px;background:radial-gradient(#fff,#cddbe6);border-radius:22px;overflow:hidden}model-viewer,img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}main button{position:absolute;bottom:12px;right:12px;padding:11px 16px}h1{font-size:22px;margin:17px 0 5px}p{color:#c1ced9;margin:0 0 15px;font-size:14px}a{color:#8cebdc;font-size:14px;text-underline-offset:4px;padding:8px 0}
-</style>
-<script type=module src="viewer.js"></script>
-<header>SCULTA <small>3D GALLERY</small></header>
-<nav><button>ポンプ</button><button>ロケット</button><button>パソコン</button></nav>
-<main><img id="photo" alt=""><model-viewer id="model" camera-controls touch-action="none" exposure=".78" shadow-intensity=".65" interaction-prompt="none"></model-viewer><button id="reset">↻ 初期位置</button></main>
-<h1></h1><p id="info"></p>
-<footer><a id="file" download>3Dモデル ↓</a><a id="source">Scultaコード</a><a id="extra"></a></footer>
-<script>
-const items=[
- ['pump','遠心ポンプ','35deg 65deg auto','pump.svg','寸法図'],
- ['rocket','宇宙ロケット','18deg 82deg auto','rocket.png','正面図'],
- ['computer','デスクトップPC','40deg 66deg auto','inside.png','内部画像']]
-const buttons=document.querySelectorAll('nav button')
-let timer,orbit
-function resetView(){
- model.cameraOrbit=orbit;model.cameraTarget='auto auto auto';model.fieldOfView='auto'
-}
-function show(){
- const item=items.find(v=>v[0]===location.hash.slice(1))||items[0]
- const [key,label,angle,url,caption]=item
- orbit=angle
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',items[i]===item))
- photo.src=key+'.png';photo.alt=label;photo.hidden=false
- document.querySelector('h1').textContent=label
- file.href=key+'.glb';source.href=key+'.txt';extra.href=url;extra.textContent=caption
- model.alt=label;model.src=key+'.glb';resetView()
- info.textContent='3Dモデルを読み込み中…'
- clearTimeout(timer)
- timer=setTimeout(()=>{if(!photo.hidden)info.textContent='画像を表示中です。3Dファイルも保存できます。'},6000)
-}
-model.addEventListener('load',()=>{photo.hidden=true;info.textContent='指で回転 ・ 2本指で拡大・縮小'})
-buttons.forEach((b,i)=>b.onclick=()=>location.hash=items[i][0])
-reset.onclick=resetView
-window.onhashchange=show
-show()
-</script></html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SCULTA — 3D ギャラリー</title>
+  <link rel="stylesheet" href="src/gallery.css" />
+
+  <script type="module" src="vendor/viewer.js"></script>
+  <header>SCULTA <small>3D GALLERY</small></header>
+  <nav aria-label="モデル選択">
+    <button>ポンプ</button><button>ロケット</button><button>パソコン</button>
+  </nav>
+  <main>
+    <img id="photo" alt="" /><model-viewer
+      id="model"
+      camera-controls
+      touch-action="none"
+      exposure=".78"
+      shadow-intensity=".65"
+      interaction-prompt="none"
+    ></model-viewer
+    ><button id="reset">↻ 初期位置</button>
+  </main>
+  <h1></h1>
+  <p id="info" role="status"></p>
+  <footer>
+    <a id="file" download>3Dモデル ↓</a><a id="source">Scultaコード</a
+    ><a id="extra"></a>
+  </footer>
+  <script type="module" src="src/gallery.js"></script>
+</html>

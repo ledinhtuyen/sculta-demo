@@ -8,6 +8,16 @@ GitHub Pages の Settings → Pages → Deploy from a branch で main と /(root
 
 再生成例
 
-    npx -y sculta-3d eval --scene --strict --out pump.glb --render pump.png --view iso pump.txt
+    npx -y sculta-3d eval --scene --strict --out models/pump/pump.glb --render models/pump/pump.png --view iso models/pump/pump.txt
 
-Viewer: Google model-viewer 4.0.0. See MODEL-VIEWER-LICENSE.txt.
+Viewer: Google model-viewer 4.0.0. See vendor/MODEL-VIEWER-LICENSE.txt.
+
+## ファイル構成
+
+- `index.html` — 画面構成とモデル選択ボタン
+- `src/gallery.css` — レイアウトと配色
+- `src/gallery.js` — モデル一覧、URL切り替え、カメラと画像表示
+- `models/{pump,rocket,computer}/` — 各モデルの生成コード、GLB、プレビュー画像と参考資料
+- `vendor/` — 3Dビューアとライセンス
+
+モデルを追加する場合は、同名のフォルダーに .txt、.glb、.png を置き、gallery.js の models 配列と index.html の nav に同じ順序で項目を追加してください。
